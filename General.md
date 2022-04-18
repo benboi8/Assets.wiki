@@ -211,7 +211,8 @@ t is a number to represent time, 0 is equal to v0 and 1 is equal to v1
 	Out: 1
 
 
-# Map (value, start1, stop1, start2, stop2)
+# Map 
+    (value, start1, stop1, start2, stop2)
 >maps one range of values to another range of values
 
 ### Examples:
