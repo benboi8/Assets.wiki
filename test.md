@@ -27,7 +27,7 @@
 
 ### Methods
 ##### self.\_\_call\_\_
- 	(*args, **kwargs)
+ (*args, **kwargs)
 > METHOD_DESCRIPTION_HERE
 
 # Sequence
@@ -55,34 +55,34 @@
 
 ### Methods
 ##### self.\_\_str\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Generate
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.append
- 	(arg)
+ (arg)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_call\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Start
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Pause
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Resume
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Stop
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Kill
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Update
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 
 # Vec2
@@ -108,181 +108,181 @@
 
 ### Methods
 ##### self.\_\_add\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_sub\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_mul\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_floordiv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_truediv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_iadd\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_isub\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_imul\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ifloordiv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_itruediv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_imod\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ipow\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_pos\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_neg\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_abs\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_floor\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ceil\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_trunc\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_eq\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ne\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_pow\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_mod\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_dir\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_str\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_round\_\_
- 	(n=1)
+ (n=1)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_getitem\_\_
- 	(i)
+ (i)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_int\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_float\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.mag
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.magSq
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.dir
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.direction
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Set
- 	(x, y)
+ (x, y)
 > METHOD_DESCRIPTION_HERE
 ##### self.SetX
- 	(x)
+ (x)
 > METHOD_DESCRIPTION_HERE
 ##### self.SetY
- 	(y)
+ (y)
 > METHOD_DESCRIPTION_HERE
 ##### self.Copy
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Add
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Sub
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Multiply
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Divide
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.IntDivide
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Magnitude
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.MagnitudeSquared
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.SetMagnitude
- 	(mag)
+ (mag)
 > METHOD_DESCRIPTION_HERE
 ##### self.SetMag
- 	(mag)
+ (mag)
 > METHOD_DESCRIPTION_HERE
 ##### self.Limit
- 	(maxValue)
+ (maxValue)
 > METHOD_DESCRIPTION_HERE
 ##### self.DirectionToPoint
- 	(pointOfDirection)
+ (pointOfDirection)
 > METHOD_DESCRIPTION_HERE
 ##### self.Direction
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Dot
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Cross
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.GetEuclideanDistance
- 	(pos)
+ (pos)
 > METHOD_DESCRIPTION_HERE
 ##### self.GetTaxicabDistance
- 	(pos)
+ (pos)
 > METHOD_DESCRIPTION_HERE
 ##### self.GetEDistance
- 	(pos)
+ (pos)
 > METHOD_DESCRIPTION_HERE
 ##### self.GetTDistance
- 	(pos)
+ (pos)
 > METHOD_DESCRIPTION_HERE
 ##### self.Normalize
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.RotateRadians
- 	(angle, distanceToRotPoint=0, pointOfRot=None)
+ (angle, distanceToRotPoint=0, pointOfRot=None)
 > METHOD_DESCRIPTION_HERE
 ##### self.RotateDegrees
- 	(angle, distanceToRotPoint=0, pointOfRot=None)
+ (angle, distanceToRotPoint=0, pointOfRot=None)
 > METHOD_DESCRIPTION_HERE
 ##### self.Rotate
- 	(angle, distanceToRotPoint=0, pointOfRot=None, inDegrees=False)
+ (angle, distanceToRotPoint=0, pointOfRot=None, inDegrees=False)
 > METHOD_DESCRIPTION_HERE
 ##### self.Heading
- 	(inDegrees=False)
+ (inDegrees=False)
 > METHOD_DESCRIPTION_HERE
 
 # Vec3
@@ -309,166 +309,166 @@
 
 ### Methods
 ##### self.\_\_add\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_iadd\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_sub\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_isub\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_mul\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_imul\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_floordiv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ifloordiv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_truediv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_itruediv\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_mod\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_imod\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_pow\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ipow\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_pos\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_neg\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_abs\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_floor\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ceil\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_trunc\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_eq\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_ne\_\_
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_dir\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_str\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_round\_\_
- 	(n=1)
+ (n=1)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_getitem\_\_
- 	(i)
+ (i)
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_int\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.\_\_float\_\_
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.mag
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.magSq
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.dir
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.direction
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Set
- 	(x, y, z)
+ (x, y, z)
 > METHOD_DESCRIPTION_HERE
 ##### self.SetX
- 	(x)
+ (x)
 > METHOD_DESCRIPTION_HERE
 ##### self.SetY
- 	(y)
+ (y)
 > METHOD_DESCRIPTION_HERE
 ##### self.SetZ
- 	(z)
+ (z)
 > METHOD_DESCRIPTION_HERE
 ##### self.Copy
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Add
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Sub
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Multiply
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Divide
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.IntDivide
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Magnitude
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.MagnitudeSquared
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.SetMagnitude
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Limit
- 	(maxValue)
+ (maxValue)
 > METHOD_DESCRIPTION_HERE
 ##### self.DirectionToPoint
- 	(pointOfDirection)
+ (pointOfDirection)
 > METHOD_DESCRIPTION_HERE
 ##### self.Direction
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Dot
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.Cross
- 	(vec)
+ (vec)
 > METHOD_DESCRIPTION_HERE
 ##### self.GetEuclideanDistance
- 	(pos)
+ (pos)
 > METHOD_DESCRIPTION_HERE
 ##### self.GetTaxicabDistance
- 	(pos)
+ (pos)
 > METHOD_DESCRIPTION_HERE
 ##### self.Normalize
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Rotate
- 	(angle, distanceToRotPoint=0, pointOfRot=None, inDegrees=False)
+ (angle, distanceToRotPoint=0, pointOfRot=None, inDegrees=False)
 > METHOD_DESCRIPTION_HERE
 
 # Timer
@@ -477,22 +477,22 @@
 
 ### Methods
 ##### self.Start
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.GetDiff
- 	()
+ 
 > METHOD_DESCRIPTION_HERE
 ##### self.Stop
- 	(log=None, extraData={}, printResult=True)
+ (log=None, extraData={}, printResult=True)
 > METHOD_DESCRIPTION_HERE
 ##### self.LogResults
- 	(log=None, extraData={})
+ (log=None, extraData={})
 > METHOD_DESCRIPTION_HERE
 ##### self.Record
- 	(function, log=None, extraData={}, printResult=True, *args, **kwargs)
+ (function, log=None, extraData={}, printResult=True, *args, **kwargs)
 > METHOD_DESCRIPTION_HERE
 ##### self.GetAverage
- 	(function, numOfIterations, log=None, extraData={}, printAllResults=False, printResult=True, *args, **kwargs)
+ (function, numOfIterations, log=None, extraData={}, printAllResults=False, printResult=True, *args, **kwargs)
 > METHOD_DESCRIPTION_HERE
 
 
