@@ -166,7 +166,7 @@
 
 
 # Lerp
-(v0, v1, t):
+    (v0, v1, t):
 	Linear interpolation between two numbers, v0, v1, t is a number to represent time, 0 is equal to v0 and 1 is equal to v1
 	In : print(Lerp(0, 15, 0.5))
 	Out: 7.5
