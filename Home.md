@@ -173,21 +173,21 @@
 
 
 # AddToListOrDict
-(lists, obj, key=None):
+    (lists, obj, key=None):
 	lists is a list of references to lists or dicts
 	obj is the thing being added to each list or dict in lists
 	key is the key used for a dict if it is none then it will attempt to used a name value if the obj doesn't have a name it will use to type
 
 
 # NowFormatted
-(timeFormat="%d/%m/%y %H:%M:%S"):
+    (timeFormat="%d/%m/%y %H:%M:%S"):
 	returns the current time with the format of timeFormat
 	In : print(NowFormatted())
 	Out: 18/04/22 11:41:47
 
 
 # Constrain
-(v, mini, maxi):
+    (v, mini, maxi):
 	constrain v to a value between mini and maxi
 	equivalent to writing 'max(mini, min(maxi, v))'
 
@@ -196,7 +196,7 @@
 
 
 # Map
-(value, start1, stop1, start2, stop2):
+    (value, start1, stop1, start2, stop2):
 	maps one range of values to another range of values
 
 	In : n = 0.5
