@@ -1,5 +1,3 @@
-# General:
-
 # Wait:
 	Used with Sequences to add a delay to a function call
 
