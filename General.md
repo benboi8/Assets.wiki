@@ -481,7 +481,7 @@
  (function, numOfIterations, log=None, extraData={}, printAllResults=False, printResult=True, *args, **kwargs)
 > Repeats self.Record by numOfIterations and returns the startTime, endTime and average time
 
-# def Lerp()
+# Lerp()
 	(v0, v1, t)
 > v0 : float
 > v1 : float
@@ -489,7 +489,7 @@
  
 >Linear interpolation between v0 and v1
 
-# def AddToListOrDict()
+# AddToListOrDict()
 	(lists, obj, key=None)
 > lists : list
 > obj : Any
@@ -503,7 +503,7 @@
 >Returns the current time in the format provided
 
 
-# def Constrain()
+# Constrain()
 	(v, mini, maxi)
 > v : float
 > mini : float
@@ -512,7 +512,7 @@
 > Restrict v to being between mini and maxi
 > Functionally the same as max(mini, min(maxi, v))
 
-# def Map()
+# Map()
 	(value, start1, stop1, start2, stop2)
 > value : float
 > start1 : float  # lower bound of the values current range
