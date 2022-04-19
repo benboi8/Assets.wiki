@@ -94,7 +94,7 @@
 > Returns a Hex string for the Color
 
 
-# def RandomColor()
+# RandomColor()
 	(minR = 0, minG = 0, minB = 0, maxR = 255, maxG = 255, maxB = 255)
 > minR = 0 : int
 > minG = 0 : int
@@ -104,7 +104,7 @@
 > maxB = 255 : int
 
 > Returns a random Color within the bounds
-# def LerpColorElement()
+# LerpColorElement()
 	(minColorElement, maxColorElement, t)
 > minColorElement : int
 > maxColorElement : int
