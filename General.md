@@ -1,228 +1,525 @@
-# Wait
-> Used with Sequences to add a delay to a function call
-### Instance Variables
-	self.duration = duration
-  
+# Globals
+	sequences : list = []
+	all2DVectors : list = []
+	all3DVectors : list = []
+	numGrids : list = []
 
 # Func
-Used as a container for function calls, can have any number of arguments.
-### Instance Variables
-	self.func = function_name
+
+> A container for a function reference
+
+## \_\_init\_\_
+    functionName : function reference
+    args : list
+    kwargs : list
+
+## Instance Variables
+	self.func = functionName
 	self.args = args
 	self.kwargs = kwargs
->
-	# used with Sequences
 	self.finished = False
 	self.delay = 0
-	
-### Examples
-	
-	In : Func(print, "Hello World")()
-	
-	Out: Hello World
->
-	In : example_func = Func(print, "Hello World")
-		 example_func()
-		   
-	Out: Hello World
 
+## Methods
+### self.\_\_call\_\_
+ (*args, **kwargs)
+> When the Func is called the function will call the function and pass in arguments and keyword arguments
+> 
+> Example:
+> > In : 
+	> example_function = Func(print, ["Hello World"])
+	> example_function()
+	> Out : 
+	> Hello World
 
 # Sequence
-> Used to chain multiple functions together into a single process.
 
-### Class Variables
+> Chains multiple functions together
 
+## Class Variables
 	Sequence.defaultTimeStep = None
-	
-### Instance Variables 
+
+## \_\_init\_\_
+    args : list
+    kwargs : list
+
+## Instance Variables
 	self.args = list(args)
 	self.t = 0
 	self.timeStep = Sequence.defaultTimeStep
 	self.duration = 0
 	self.funcs = []
 	self.started = False
-	self.paused = true
+	self.paused = True
 	self.loop = False
 	self.autoDestroy = True
 	self.loopCount = 0
-	
-### Methods
-	self.Generate() # adds all functions and waits to the list of functions, 'self.func'
-	self.append(arg) # adds an argument to the list of arguments, if the argument is a function or Wait then it will be added to self.func
-	self.Start() # starts the sequence
-	self.Pause() # pauses the sequence
-	self.Stop() # stops the sequence
-	self.Kill() # removes the sequence
-	self.Update() # checks for sequence start, pause, stop, increments self.t by self.timeStep, increments self.loopCount by 1 for each loop it completes, destroys its self if self.autoDestroy is True
 
-### Examples
+## Methods
+### self.\_\_str\_\_
+ 
+> Returns a string representation of the sequence and its values
 
-	E.G:
-	In : Sequence(Wait(1), Func(print, "Hello World"), 2, Func(print, "Delayed")).Start()
-	Out: Hello World
-		   Delayed
->
-	In : example_sequence = Sequence(Wait(1), Func(print, "Hello World"), 2, Func(print, "Delayed"))
-		   example_sequence()
-	Out: Hello World
-		   Delayed
+### self.Generate
+ 
+> Generates Func's out of regular function references
 
+### self.append
+ (arg)
+> Append a function reference to the Sequence 
+
+### self.\_\_call\_\_
+ 
+> Starts the Sequence from a function like call
+### self.Start
+ 
+> Starts the Sequence
+### self.Pause
+ 
+> Pauses the Sequence temporarily
+### self.Resume
+ 
+> Resumes a paused Sequence
+### self.Stop
+ 
+> Stops a Sequence and kills it
+### self.Kill
+ 
+> Kills the Sequence
+### self.Update
+ 
+> Updates the sequence
 
 # Vec2
->A 2D vector, which can be used like a list of two numbers
-### Class Variables
+
+> A 2D Vector 
+> Most math operations can be replaced with a list of two numbers
+> Example:
+> >Vec2(1, 1) + [2, 1] = Vec2(3, 2)
+
+
+## Class Variables
 	Vec2.origin = (0, 0)
 
-### Instance Variables
+## Class Methods
+### Vec2.Random
+(minX=-1, maxX=1, minY=-1, maxY=1)
+> Returns a random Vec2 with x and y values within the bounds
+### Vec2.GetAngle
+(p1, p2, inDegrees=False)
+> Returns an angle in radians (by default, can be changed by setting inDegrees to True) between two points
+### Vec2.FromAngle
+(angle, inDegrees=False)
+> Returns a Vec2 from an angle in radians
+
+## \_\_init\_\_
+    x : float
+    y : float
+    lists = [] : list
+
+## Instance Variables
 	self.x = x
 	self.y = y
-	
-### Class Methods
-	Vec2.Random(minX=-1, maxX=1, minY=-1, maxY=1) # returns a random vector within the bounds of minX, maxX and minY, maxY
-	Vec2.GetAngle(p1, p2, inDegrees=False) # returns the angle between two points, p1 and p2 can be any sub-scriptable data type, if inDegrees is True the angle will be returned in degrees otherwise it will be in radians
-	Vec2.FromAngle(angle, inDegrees=False) # returns a new vector from an angle inDegrees specifies if the angle is in radians or degrees
 
-#### Operations
-	addition
-	subtraction
-	multiplication
-	floor division
-	true division
-	exponent
-	floor
-	ceil
-	trunc
-	equal
-	not equal
-	modulus
-	round
-	int
-	float
-	dot product
-	cross product
->
-  	incremental addition
-	incremental subtraction
-	incremental multiplication
-	incremental floor division
-	incremental true division
-	incremental exponent
-	incremental modulus
-
-### Properties
-	mag # returns the magnitude of the vector
-	magSq # returns the square of the magnitude
-	dir # returns the direction of the vector
-	direction # returns the direction of the vector
-
-### Methods
-	self.Set(x, y) # set x and y
-	self.SetX(x) # set x
-	self.SetY(y) # set y
-	self.Copy() # return a copy of the vector
-	self.SetMag(mag) # return a vector with the magnitude specified
-	self.Limit(maxValue) # returns a vector with the magnitude limited to the maxValue
-	self.DirectionToPoint(pointOfDirection) # returns the direction the point
-	self.GetEDistance(pos) # get Euclidean distance between the vector and pos
-	self.GetTDistance(pos) # get 'Taxicab' distance between the vector and pos
-	self.Normalize() # returns a normalized vector
-	self.Rotate(angle, distanceToRotPoint=0, pointOfRot=None, inDegrees=False) # returns a vector which has been rotated by the specified angle, inDegrees specifies if the angle being passed is in degrees (True) or radians (False), distanceToRotPoint is the distance to a rotation point, pointOfRot is the rotation pivot point the default is a copy of the current vector
-	self.Heading(inDegrees=False) # return the heading of a vector, if inDegrees is True then the heading returned will be in degrees other wise it will be in radians
-### Examples
-	In : v1 = Vec2(0.15, 5.3)
-	     v1 = floor(v1)
-		 v2 = Vec2(1, 1.5)
-	 	 v3 = (v1 + v2) * v2
-		 print(v3)
-
-	Out: x:1 y:9.75
->
-	In : print(Vec2.FromAngle(52))
-
-	Out: x :-0.16299078079570548  y: 0.9866275920404853
-
+## Methods
+### self.\_\_add\_\_
+ (vec)
+> Returns a new Vec2 of a Vec2 + Vec2 
+### self.\_\_sub\_\_
+ (vec)
+> Returns a new Vec2 of a Vec2 - Vec2 
+### self.\_\_mul\_\_
+ (vec)
+> Returns a new Vec2 of a Vec2 * Vec2 
+### self.\_\_floordiv\_\_
+ (vec)
+> Returns a new Vec2 of a Vec2 // Vec2 
+### self.\_\_truediv\_\_
+ (vec)
+>Returns a new Vec2 of a Vec2 / Vec2 
+### self.\_\_iadd\_\_
+ (vec)
+> Returns Vec2 += Vec2
+### self.\_\_isub\_\_
+ (vec)
+> Returns Vec2 -= Vec2
+### self.\_\_imul\_\_
+ (vec)
+> Returns Vec2 *= Vec2
+### self.\_\_ifloordiv\_\_
+ (vec)
+> Returns Vec2 //= Vec2
+### self.\_\_itruediv\_\_
+ (vec)
+> Returns Vec2 /= Vec2
+### self.\_\_imod\_\_
+ (vec)
+> Returns Vec2 %= Vec2
+### self.\_\_ipow\_\_
+ (vec)
+> Returns Vec2 **= Vec2
+### self.\_\_pos\_\_
+ 
+> Returns abs(Vec2)
+### self.\_\_neg\_\_
+ 
+> Returns -abs(Vec2)
+### self.\_\_abs\_\_
+ 
+> Returns abs(Vec2)
+### self.\_\_floor\_\_
+ 
+> Returns floor(Vec2)
+### self.\_\_ceil\_\_
+ 
+> Returns ceil(Vec2)
+### self.\_\_trunc\_\_
+ 
+> Returns trunc(Vec2)
+### self.\_\_eq\_\_
+ (vec)
+> Returns Vec2 == Vec2
+### self.\_\_ne\_\_
+ (vec)
+> Returns Vec2 != Vec2
+### self.\_\_pow\_\_
+ (vec)
+> Returns a new Vec2 ** Vec2
+### self.\_\_mod\_\_
+ (vec)
+> Returns a new Vec2 % Vec2
+### self.\_\_dir\_\_
+ 
+> Returns a dictionary representation
+### self.\_\_str\_\_
+ 
+> Returns a string representation
+### self.\_\_round\_\_
+ (n=1)
+> Returns a rounded Vec2
+> n is the number of digits to round too
+### self.\_\_getitem\_\_
+ (i)
+> Allows the Vec2 to be indexed
+> E.g. v1[0] + v2.x = v3.x
+### self.\_\_int\_\_
+ 
+> Returns a new vector with integer values for x and y 
+### self.\_\_float\_\_
+ 
+> Returns a new vector with float values for x and y
+### self.mag
+ 
+> Property of Vec2 returns the magnitude
+### self.magSq
+ 
+> Property of Vec2 returns the square of the magnitude
+### self.dir
+ 
+> Property of Vec2 returns the direction
+### self.direction
+ 
+> Property of Vec2 returns the direction 
+### self.Set
+ (x, y)
+> Sets x and y of the Vec2
+### self.SetX
+ (x)
+> Sets x of the Vec2
+### self.SetY
+ (y)
+> Sets y of the Vec2
+### self.Copy
+ 
+> Returns a copy of the Vec2
+### self.Magnitude
+ 
+> Returns the magnitude of the Vec2
+### self.MagnitudeSquared
+ 
+> Returns the squared magnitude of the Vec2
+### self.SetMagnitude
+ (mag)
+> Sets the magnitude for the Vec2
+### self.SetMag
+ (mag)
+> Sets the magnitude for the Vec2
+### self.Limit
+ (maxValue)
+> Returns a new Vec2 limited to the maxValue
+### self.DirectionToPoint
+ (pointOfDirection)
+> Returns a Vec2 pointing to the pointOfDirection
+### self.Direction
+ 
+> Returns the direction of the Vec2
+### self.Dot
+ (vec)
+> Returns the dot product of two Vec2s
+### self.Cross
+ (vec)
+> Returns the dot product of two Vec2s
+### self.GetEuclideanDistance
+ (pos)
+> Returns the Euclidean distance to a position
+### self.GetTaxicabDistance
+ (pos)
+> Returns the Taxicab distance to a position
+### self.GetEDistance
+ (pos)
+> Returns the Euclidean distance to a position
+### self.GetTDistance
+ (pos)
+> Returns the Taxicab distance to a position
+### self.Normalize
+ 
+> Returns a normalized Vec2
+### self.Rotate
+ (angle, distanceToRotPoint=0, pointOfRot=None, inDegrees=False)
+> Returns a new Vec2 Rotated by an angle in radians
+### self.Heading
+ (inDegrees=False)
+> Returns the heading of the Vec2
 
 # Vec3
->Same as Vec2 but with x, y, z
-no rotation methods yet
+
+> A 3D Vector
+
+## Class Variables
+	Vec3.origin = (0, 0, 0)
+
+## Class Methods
+### Vec3.Random
+(minX=1, maxX=1, minY=-1, maxY=1, minZ=-1, maxZ=1)
+> Return a random Vec3 within the bounds
+### Vec3.GetAngle
+(p1, p2, inDegrees=False)
+> Return an angle between two Vec3s
+
+## \_\_init\_\_
+    x : float
+    y : float
+    z : float
+    lists=[] : list
+
+## Instance Variables
+	self.x = x
+	self.y = y
+	self.z = z
+
+## Methods
+### self.\_\_add\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 + Vec3 
+### self.\_\_iadd\_\_
+ (vec)
+> Returns  Vec3 += Vec3 
+### self.\_\_sub\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 - Vec3 
+### self.\_\_isub\_\_
+ (vec)
+> Returns  Vec3 -= Vec3 
+### self.\_\_mul\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 * Vec3 
+### self.\_\_imul\_\_
+ (vec)
+> Returns  Vec3 *= Vec3 
+### self.\_\_floordiv\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 // Vec3 
+### self.\_\_ifloordiv\_\_
+ (vec)
+> Returns  Vec3 //= Vec3 
+### self.\_\_truediv\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 / Vec3 
+### self.\_\_itruediv\_\_
+ (vec)
+> Returns  Vec3 /= Vec3 
+### self.\_\_mod\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 % Vec3 
+### self.\_\_imod\_\_
+ (vec)
+> Returns  Vec3 %= Vec3 
+### self.\_\_pow\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 ** Vec3 
+### self.\_\_ipow\_\_
+ (vec)
+> Returns a new Vec3 of a Vec3 **= Vec3 
+### self.\_\_pos\_\_
+ 
+> Returns abs(Vec3)
+### self.\_\_neg\_\_
+ 
+> Returns -abs(Vec3)
+### self.\_\_abs\_\_
+ 
+> Returns abs(Vec3)
+### self.\_\_floor\_\_
+ 
+> Returns floor(Vec3)
+### self.\_\_ceil\_\_
+ 
+> Returns ceil(Vec3)
+### self.\_\_trunc\_\_
+ 
+> Returns trunc(Vec3)
+### self.\_\_eq\_\_
+ (vec)
+> Returns Vec3 == Vec3
+### self.\_\_ne\_\_
+ (vec)
+> Returns Vec3 != Vec3
+### self.\_\_dir\_\_
+ 
+> Returns a dictionary representation of the Vec3 
+### self.\_\_str\_\_
+ 
+> Returns a string representation of the Vec3
+### self.\_\_round\_\_
+ (n=1)
+> Returns a rounded Vec3
+> n is the number of digits to round too
+### self.\_\_getitem\_\_
+ (i)
+> Allows the Vec2 to be indexed
+> E.g. v1[2] + v2.z = v3.z
+### self.\_\_int\_\_
+ 
+> Returns a new vector with integer values for x and y 
+### self.\_\_float\_\_
+ 
+> Returns a new vector with float values for x and y 
+### self.mag
+ 
+> Property of Vec3 returns the magnitude
+### self.magSq
+ 
+> Property of Vec3 returns the magnitude squared
+### self.dir
+ 
+> Property of Vec3 returns the direction of the vector
+### self.direction
+ 
+> Property of Vec3 returns the direction of the vector
+### self.Set
+ (x, y, z)
+> Sets x, y, z values for the Vec3
+### self.SetX
+ (x)
+>  Sets x for the Vec3
+### self.SetY
+ (y)
+> Sets y for the Vec3
+### self.SetZ
+ (z)
+> Sets z for the Vec3
+### self.Copy
+ 
+> Returns a copy of the Vec3
+
+### self.Magnitude
+ 
+> Returns the magnitude
+### self.MagnitudeSquared
+ 
+> Returns the magnitude squared
+### self.SetMagnitude
+ (mag)
+> Returns a Vec3 with a magnitude of mag
+### self.Limit
+ (maxValue)
+> Returns a Vec3 limited by maxValue 
+### self.DirectionToPoint
+ (pointOfDirection)
+> Returns a Vec3 pointing to pointOfDirection
+### self.Direction
+ 
+> Returns the direction of the Vec3
+### self.Dot
+ (vec)
+> Returns the dot product of two Vec3s
+### self.Cross
+ (vec)
+> Returns the cross product of two Vec3s
+### self.GetEuclideanDistance
+ (pos)
+> Returns the Euclidean distance to pos
+### self.GetTaxicabDistance
+ (pos)
+> Returns the Taxicab distance to pos
+### self.Normalize
+ 
+> Returns a normalized Vec3
 
 
 # Timer
->Times how long a function takes to finish
-Starts timing on creation
-Can not get a difference smaller than one microsecond
-may be a few microseconds inaccurate
 
-### Methods
-	self.Start() # set the start time
-	self.GetDiff() # return the difference between the start and the current time
-	self.Stop(log=None, extraData={}, printResult=True) # stop the timer, log is a file name string, extraData is dictionary which is written to the log, if printResult is True then the start time, end time and difference is printed, returns start time, end time, difference
-	self.LogResults(log=None, extraData={}) # logs the result using log as a file name and extraData as a dictionary of things to write to the file the file type can be either json or txt
-	self.Record(function, log=None, extraData={}, printResult=True, *args, **kwargs) # can be used to record a function directly by passing in the function as a Sequence or function name, returns start time, end time, difference
-	self.GetAverage(function, numOfIterations, log=None, extraData={}, printAllResults=False, printResult=True, *args, **kwargs) # Gets the average time taken to complete a function
-### Examples
-	In : def A(a):
-			total = 0
-			for i, rows in enumerate(a):
-				for j, value in enumerate(rows):
-					total += sqrt(value)
-		  t = Timer()
-		  t.GetAverage(A, 100, None, {}, False, True, a=[[(i ** j) for i in range(100)] for j in range(100)])
+> Used to time how long functions or Sequences take to run
 
-	Out: Start time: 2022-04-18 11:34:54.631094, end time: 2022-04-18 11:34:54.794667, total difference: 47.77269999999999, number of iterations: 100 average:  0.47772699999999996
+## Methods
+### self.Start
+ 
+> Sets the start time for the timer
+### self.GetDiff
+ 
+> Returns the difference from the start time to the current time
+### self.Stop
+ (log=None, extraData={}, printResult=True)
+> Returns the startTime, endTime and difference between them
+### self.LogResults
+ (log=None, extraData={})
+> Writes the startTime, endTime and difference to a file
+### self.Record
+ (function, log=None, extraData={}, printResult=True, *args, **kwargs)
+> Calls the function passed in and returns the startTime, endTime and difference 
+### self.GetAverage
+ (function, numOfIterations, log=None, extraData={}, printAllResults=False, printResult=True, *args, **kwargs)
+> Repeats self.Record by numOfIterations and returns the startTime, endTime and average time
 
-
-# Lerp
+# def Lerp()
 	(v0, v1, t)
-> v0 = number
-v1 = number
-t = number usually between 0-1
+> v0 : float
+> v1 : float
+> t : float between 0 and 1
+ 
+>Linear interpolation between v0 and v1
 
->Linear interpolation between two numbers, v0, v1
-t is a number to represent time, 0 is equal to v0 and 1 is equal to v1
-### Examples
-	In : print(Lerp(0, 15, 0.5))
-	Out: 7.5
-
-
-# AddToListOrDict 
+# def AddToListOrDict()
 	(lists, obj, key=None)
->lists is a list of references to lists or dicts
+> lists : list
+> obj : Any
+> key : string = None
 
->obj is the thing being added to each list or dict in lists
-
->key is the key used for a dict if it is none then it will attempt to used a name value if the obj doesn't have a name it will use to type
-
-
-# NowFormatted 
+>Adds obj to all lists or dicts in lists
+# def NowFormatted()
 	(timeFormat="%d/%m/%y %H:%M:%S")
-> returns the current time with the format of timeFormat
-### Examples
-	In : print(NowFormatted())
-	Out: 18/04/22 11:41:47
+> timeFormat : string = "%d/%m/%y %H:%M:%S"
+
+>Returns the current time in the format provided
 
 
-# Constrain
+# def Constrain()
 	(v, mini, maxi)
-> constrain v to a value between mini and maxi
-> equivalent to writing 'max(mini, min(maxi, v))'
-### Examples
-	In : print(Constrain(5.5, 0, 1))
-	Out: 1
+> v : float
+> mini : float
+> maxi : float
 
+> Restrict v to being between mini and maxi
+> Functionally the same as max(mini, min(maxi, v))
 
-# Map 
-    (value, start1, stop1, start2, stop2)
->maps one range of values to another range of values
+# def Map()
+	(value, start1, stop1, start2, stop2)
+> value : float
+> start1 : float  # lower bound of the values current range
+> stop1 : float  # upper bound of the values current range
+> start2 : float  # lower bound of the values target range
+> stop2 : float  # lower bound of the values target range
 
-### Examples:
-	In : n = 0.5
-	  	 print(Map(n, 0, 1, 0, 10))
-
-	Out: 5.0
->
-	In : n = 0.31
-	     print(Map(n, 0, 1, 5, 20))
-
-	Out: 9.65
-
+> Re-maps a number from one range to another
+> E.g. Map(0.5, 0, 1, 0, 10)
+> Out: 5
