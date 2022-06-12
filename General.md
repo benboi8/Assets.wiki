@@ -496,7 +496,8 @@
 > key : string = None
 
 >Adds obj to all lists or dicts in lists
-# def NowFormatted()
+
+# NowFormatted()
 	(timeFormat="%d/%m/%y %H:%M:%S")
 > timeFormat : string = "%d/%m/%y %H:%M:%S"
 
