@@ -497,7 +497,7 @@
 
 >Adds obj to all lists or dicts in lists
 
-# NowFormatted()
+# NowFormatted
 	(timeFormat="%d/%m/%y %H:%M:%S")
 > timeFormat : string = "%d/%m/%y %H:%M:%S"
 
